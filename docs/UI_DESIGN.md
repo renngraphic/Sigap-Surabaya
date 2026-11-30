@@ -51,6 +51,7 @@ scenery hero + navy overlay
 "Lihat pelanggaran? Lapor dalam satu menit."
 [        Mulai lapor        ]  ← orange, navy label
 ───────────────────────────────
+4 steps: pilih jenis → foto bukti → pin lokasi → kirim + simpan kode
 3 cards: tanpa akun · foto terlindungi · status bisa dicek
 FAQ (<details>): 5 pertanyaan
 footer: laporan warga, bukan situs resmi pemerintah

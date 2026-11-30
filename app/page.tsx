@@ -1,6 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 
+const STEPS = [
+  { title: "Pilih jenis pelanggaran", text: "Parkir liar, lampu merah, helm, atau pilih Lainnya." },
+  { title: "Ambil foto bukti", text: "Foto dari ponsel; ukurannya dikecilkan otomatis sebelum dikirim." },
+  { title: "Tentukan lokasi", text: "Geser pin di peta atau ketuk titik kejadian di Surabaya." },
+  { title: "Kirim dan simpan kode", text: "Kode laporan langsung muncul untuk mengecek status." },
+];
+
 const TRUST = [
   { title: "Tanpa daftar akun", text: "Ambil foto, tentukan titik, dan kirim. Selesai dalam sekitar satu menit." },
   { title: "Foto terlindungi", text: "Bukti tidak dipajang di halaman publik dan hanya bisa diakses lewat kode laporan." },
@@ -74,9 +81,29 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="cara-kerja" className="mx-auto max-w-6xl px-4 py-14 lg:px-8">
-        <h2 id="cara-kerja" className="text-2xl font-extrabold tracking-tight text-navy lg:text-3xl">
-          Cara kerja Sigap Surabaya
+      <section aria-labelledby="cara-lapor" className="border-b border-navy/10 bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-14 lg:px-8">
+          <h2 id="cara-lapor" className="text-2xl font-extrabold tracking-tight text-navy lg:text-3xl">
+            Cara lapor dalam 4 langkah
+          </h2>
+          <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {STEPS.map((step, index) => (
+              <li key={step.title} className="rounded-2xl border border-navy/10 bg-neutral p-6">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-orange text-sm font-extrabold text-navy">
+                  {index + 1}
+                </span>
+                <h3 className="mt-4 text-lg font-bold text-navy">{step.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-navy/70">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 text-sm text-navy/60">Seluruhnya biasanya selesai dalam sekitar satu menit.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="kenapa-lapor" className="mx-auto max-w-6xl px-4 py-14 lg:px-8">
+        <h2 id="kenapa-lapor" className="text-2xl font-extrabold tracking-tight text-navy lg:text-3xl">
+          Kenapa lapor lewat Sigap Surabaya?
         </h2>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {TRUST.map((item, index) => (
