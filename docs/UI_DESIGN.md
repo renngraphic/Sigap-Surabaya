@@ -43,26 +43,39 @@ Contrast rule: CTA uses navy text on orange (AA for large/button text); white te
 
 ## Screens
 
-**1. `/` — submit**
+**1. `/` — landing and info**
 ```
-[shield] Sigap Surabaya              LAPOR PELANGGARAN LALU LINTAS
-Jenis pelanggaran *                  Selesai dalam ± 1 menit
+[emblem] Sigap Surabaya
+───────────────────────────────
+scenery hero + navy overlay
+"Lihat pelanggaran? Lapor dalam satu menit."
+[        Mulai lapor        ]  ← orange, navy label
+───────────────────────────────
+3 cards: tanpa akun · foto terlindungi · status bisa dicek
+FAQ (<details>): 5 pertanyaan
+footer: laporan warga, bukan situs resmi pemerintah
+```
+
+**2. `/lapor` — submit**
+```
+← Beranda
+Jenis pelanggaran *
 [Parkir liar] [Lampu merah]          Tanpa daftar akun
 [Helm] [Ngebut] [Bonceng >1]         ─────────────────────────────
 [Sabuk] [Lainnya]                    Foto hanya untuk penindakan
-Foto bukti *  [📷 Ambil foto]        Kode laporan diberikan setelah kirim
+Foto bukti *  [Ambil foto]           Kode laporan diberikan setelah kirim
 [ peta + pin, "Geser pin jika perlu" ]
 ▸ Tambah detail (opsional)
 ───────────────────────────────
 [        Kirim laporan        ]  ← orange, navy label
 ```
 
-**2. `/lapor/[id]` — receipt and status**
+**3. `/lapor/[id]` — receipt and status**
 - Orange-tinted card with big tracking ID, **Salin** button, and "Simpan kode ini untuk cek status".
 - Status timeline: `Baru → Terverifikasi → Diteruskan → Selesai`, or `Ditolak` as a side exit.
 - Evidence thumbnail, category, location text, server timestamp.
 
-**3. `/admin` — review queue**
+**4. `/admin` — review queue**
 - Login: one password field, navy card on neutral background.
 - Table: waktu, kategori, lokasi, foto, status, aksi. Status buttons and "Tandai duplikat" are text buttons with orange hover.
 
@@ -78,7 +91,7 @@ Foto bukti *  [📷 Ambil foto]        Kode laporan diberikan setelah kirim
 
 ## Trust and accessibility
 
-- Wordmark: shield outline + "Sigap Surabaya" in navy with an orange dot. No government crest or official claim until a partnership exists.
+- Wordmark: the user-supplied Traffic Alert Emblem + "Sigap Surabaya" in navy. No government crest or official claim; footer states this is a citizen report site.
 - Privacy microcopy sits next to the camera control, not in a separate page.
 - 48 px minimum tap targets; 3 px orange focus ring; inline errors near the field.
 - Loading label: "Mengirim…"; success navigates straight to the receipt.
@@ -86,4 +99,4 @@ Foto bukti *  [📷 Ambil foto]        Kode laporan diberikan setelah kirim
 
 ## Deferred
 
-Dark mode, illustrations, entrance animations, marketing hero, custom web fonts.
+Dark mode, illustrations, entrance animations, custom web fonts.

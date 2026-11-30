@@ -9,7 +9,7 @@ Status: local prototype, runs on your computer only · Written in plain language
 ```
 Phone or desktop browser
         │
-        │  pages you see:  /   /lapor/[id]   /admin
+        │  pages you see:  /   /lapor   /lapor/[id]   /admin
         ▼
 Next.js app  (one program: pages + behind-the-scenes routes)
         │
@@ -78,7 +78,8 @@ model Report {
 
 | Path | Job |
 | --- | --- |
-| `app/page.tsx` | Report form (phone and desktop layouts) |
+| `app/page.tsx` | Public landing page: hero, info cards, FAQ |
+| `app/lapor/page.tsx` | Report form (phone and desktop layouts) |
 | `app/lapor/[id]/page.tsx` | Receipt + status timeline |
 | `app/admin/login/page.tsx`, `app/admin/page.tsx` | Admin login and queue |
 | `app/api/reports/route.ts` | Accept a new report |
