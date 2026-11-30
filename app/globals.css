@@ -26,3 +26,12 @@ body {
   outline: 2px solid #0b5fff;
   outline-offset: 3px;
 }
+
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0a1f44;
+}
+
+.leaflet-control-attribution a {
+  color: #0b5fff;
+}
