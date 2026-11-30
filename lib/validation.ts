@@ -1,11 +1,39 @@
 export const CATEGORIES = [
-  { key: "PARKIR_LIAR", label: "Parkir liar" },
-  { key: "LAMPU_MERAH", label: "Lampu merah" },
-  { key: "HELM", label: "Helm" },
-  { key: "NGEBUT", label: "Ngebut" },
-  { key: "BONCENG", label: "Bonceng >1" },
-  { key: "SABUK", label: "Sabuk" },
-  { key: "LAINNYA", label: "Lainnya" },
+  {
+    key: "LAMPU_MERAH",
+    label: "Melanggar lampu merah",
+    description: "Melaju atau tidak berhenti saat lampu lalu lintas merah.",
+  },
+  {
+    key: "PARKIR_LIAR",
+    label: "Parkir liar",
+    description: "Berhenti atau parkir di tempat yang dilarang, seperti trotoar atau bahu jalan.",
+  },
+  {
+    key: "PUTAR_BALIK",
+    label: "Putar balik ilegal",
+    description: "Putar balik di titik yang dilarang atau mengabaikan rambu putar balik.",
+  },
+  {
+    key: "LAWAN_ARAH",
+    label: "Lawan arah",
+    description: "Bergerak berlawanan dengan arah lalu lintas yang ditentukan.",
+  },
+  {
+    key: "HELM",
+    label: "Tidak pakai helm",
+    description: "Pengendara sepeda motor tidak memakai helm sesuai ketentuan.",
+  },
+  {
+    key: "BALAP_LIAR",
+    label: "Balap liar",
+    description: "Balapan atau adegan kecepatan tinggi di jalan umum.",
+  },
+  {
+    key: "LAINNYA",
+    label: "Lainnya",
+    description: "Pelanggaran lain di luar daftar; tuliskan sendiri di formulir.",
+  },
 ] as const;
 
 export const ALLOWED_MIME = new Set(["image/jpeg", "image/png", "image/webp"]);

@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ViolationIcon } from "@/components/violation-icon";
+import { CATEGORIES } from "@/lib/validation";
 
 const STEPS = [
-  { title: "Pilih jenis pelanggaran", text: "Parkir liar, lampu merah, helm, atau pilih Lainnya." },
-  { title: "Ambil foto bukti", text: "Foto dari ponsel; ukurannya dikecilkan otomatis sebelum dikirim." },
+  { title: "Pilih jenis pelanggaran", text: "Tujuh pilihan tersedia, atau tulis sendiri lewat Lainnya." },
+  { title: "Ambil atau unggah foto", text: "Ambil langsung dari kamera atau pilih dari galeri ponsel." },
   { title: "Tentukan lokasi", text: "Geser pin di peta atau ketuk titik kejadian di Surabaya." },
   { title: "Kirim dan simpan kode", text: "Kode laporan langsung muncul untuk mengecek status." },
 ];
@@ -24,6 +26,10 @@ const FAQ = [
     answer: "Foto bukti, jenis pelanggaran, dan titik lokasi di peta. Plat nomor dan catatan boleh ditambahkan kalau ada.",
   },
   {
+    question: "Bolehkah memakai foto dari galeri?",
+    answer: "Boleh. Pilih Ambil foto untuk kamera, atau Pilih dari galeri untuk foto yang sudah tersimpan di ponsel.",
+  },
+  {
     question: "Bagaimana foto saya dijaga?",
     answer: "Foto disimpan privat, tidak diberikan alamat URL publik, dan hanya ditampilkan pada halaman laporan yang sesuai kode.",
   },
@@ -39,13 +45,13 @@ const FAQ = [
 
 export default function Home() {
   return (
-    <main className="flex-1">
-      <header className="border-b border-navy/10 bg-white">
+    <main className="flex-1 bg-navy text-white">
+      <header className="border-b border-white/10 bg-navy">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
           <Image src="/emblem.png" alt="Lambang Sigap Surabaya" width={44} height={44} priority className="h-11 w-11" />
           <div>
-            <p className="text-base font-extrabold tracking-tight text-navy">Sigap Surabaya</p>
-            <p className="text-xs text-navy/60">Lapor pelanggaran lalu lintas</p>
+            <p className="text-base font-extrabold tracking-tight text-white">Sigap Surabaya</p>
+            <p className="text-xs text-white/60">Lapor pelanggaran lalu lintas</p>
           </div>
         </div>
       </header>
@@ -59,7 +65,7 @@ export default function Home() {
           sizes="100vw"
           className="-z-10 object-cover object-center"
         />
-        <div className="absolute inset-0 -z-10 bg-navy/80" />
+        <div className="absolute inset-0 -z-10 bg-navy/85" />
         <div className="mx-auto flex min-h-[520px] max-w-6xl flex-col justify-center px-4 py-16 lg:px-8">
           <p className="text-xs font-bold uppercase tracking-widest text-orange">Laporan warga untuk Surabaya</p>
           <h1 className="mt-4 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-white lg:text-6xl">
@@ -81,51 +87,74 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="cara-lapor" className="border-b border-navy/10 bg-white">
+      <section aria-labelledby="cara-lapor" className="border-b border-white/10 bg-navy">
         <div className="mx-auto max-w-6xl px-4 py-14 lg:px-8">
-          <h2 id="cara-lapor" className="text-2xl font-extrabold tracking-tight text-navy lg:text-3xl">
+          <h2 id="cara-lapor" className="text-2xl font-extrabold tracking-tight text-white lg:text-3xl">
             Cara lapor dalam 4 langkah
           </h2>
           <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((step, index) => (
-              <li key={step.title} className="rounded-2xl border border-navy/10 bg-neutral p-6">
+              <li key={step.title} className="rounded-2xl border border-white/10 bg-navy-700 p-6">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-orange text-sm font-extrabold text-navy">
                   {index + 1}
                 </span>
-                <h3 className="mt-4 text-lg font-bold text-navy">{step.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-navy/70">{step.text}</p>
+                <h3 className="mt-4 text-lg font-bold text-white">{step.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-white/70">{step.text}</p>
               </li>
             ))}
           </ol>
-          <p className="mt-6 text-sm text-navy/60">Seluruhnya biasanya selesai dalam sekitar satu menit.</p>
+          <p className="mt-6 text-sm text-white/60">Seluruhnya biasanya selesai dalam sekitar satu menit.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="jenis-pelanggaran" className="border-b border-white/10 bg-navy-700/40">
+        <div className="mx-auto max-w-6xl px-4 py-14 lg:px-8">
+          <p className="text-xs font-bold uppercase tracking-widest text-orange">Pilih yang paling sesuai</p>
+          <h2 id="jenis-pelanggaran" className="mt-2 text-2xl font-extrabold tracking-tight text-white lg:text-3xl">
+            Jenis pelanggaran yang bisa dilaporkan
+          </h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {CATEGORIES.map((item) => (
+              <div key={item.key} className="rounded-2xl border border-white/10 bg-navy-700 p-6">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange text-navy">
+                  <ViolationIcon category={item.key} className="h-6 w-6" />
+                </span>
+                <h3 className="mt-4 text-lg font-bold text-white">{item.label}</h3>
+                <p className="mt-2 text-sm leading-6 text-white/70">{item.description}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 text-sm text-white/60">
+            Tidak menemukan jenisnya? Pilih <span className="font-bold text-orange">Lainnya</span> dan tuliskan sendiri.
+          </p>
         </div>
       </section>
 
       <section aria-labelledby="kenapa-lapor" className="mx-auto max-w-6xl px-4 py-14 lg:px-8">
-        <h2 id="kenapa-lapor" className="text-2xl font-extrabold tracking-tight text-navy lg:text-3xl">
+        <h2 id="kenapa-lapor" className="text-2xl font-extrabold tracking-tight text-white lg:text-3xl">
           Kenapa lapor lewat Sigap Surabaya?
         </h2>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {TRUST.map((item, index) => (
-            <div key={item.title} className="rounded-2xl border border-navy/10 bg-white p-6">
+            <div key={item.title} className="rounded-2xl border border-white/10 bg-navy-700 p-6">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-orange-50 text-sm font-extrabold text-orange">
                 0{index + 1}
               </span>
-              <h3 className="mt-4 text-lg font-bold text-navy">{item.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-navy/70">{item.text}</p>
+              <h3 className="mt-4 text-lg font-bold text-white">{item.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-white/70">{item.text}</p>
             </div>
           ))}
         </div>
       </section>
 
       <section aria-labelledby="faq" className="mx-auto max-w-3xl px-4 pb-16 lg:px-8">
-        <h2 id="faq" className="text-2xl font-extrabold tracking-tight text-navy lg:text-3xl">
+        <h2 id="faq" className="text-2xl font-extrabold tracking-tight text-white lg:text-3xl">
           Pertanyaan yang sering ditanya
         </h2>
-        <div className="mt-6 rounded-2xl border border-navy/10 bg-white px-5">
+        <div className="mt-6 rounded-2xl border border-white/10 bg-navy-700 px-5">
           {FAQ.map((item) => (
-            <details key={item.question} className="group border-b border-navy/10 last:border-0">
-              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-left font-semibold text-navy [&::-webkit-details-marker]:hidden">
+            <details key={item.question} className="group border-b border-white/10 last:border-0">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-left font-semibold text-white [&::-webkit-details-marker]:hidden">
                 {item.question}
                 <svg
                   aria-hidden="true"
@@ -136,13 +165,13 @@ export default function Home() {
                   <path d="M5 7l5 5 5-5H5z" />
                 </svg>
               </summary>
-              <p className="pb-5 pr-9 text-sm leading-6 text-navy/70">{item.answer}</p>
+              <p className="pb-5 pr-9 text-sm leading-6 text-white/70">{item.answer}</p>
             </details>
           ))}
         </div>
       </section>
 
-      <footer className="border-t border-navy/10 bg-white px-4 py-6 text-center text-xs text-navy/60">
+      <footer className="border-t border-white/10 bg-navy px-4 py-6 text-center text-xs text-white/60">
         Sigap Surabaya — laporan warga, bukan situs resmi pemerintah.
       </footer>
     </main>

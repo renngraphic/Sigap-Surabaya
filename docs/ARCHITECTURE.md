@@ -85,6 +85,7 @@ model Report {
 | `app/api/reports/route.ts` | Accept a new report |
 | `app/api/reports/[id]/photo/route.ts` | Serve a photo only to a valid code |
 | `app/api/admin/login/route.ts`, `app/api/admin/reports/[id]/route.ts` | Admin actions |
+| `components/violation-icon.tsx` | Inline SVG icons for the seven categories |
 | `lib/db.ts`, `lib/auth.ts`, `lib/tracking.ts`, `lib/validation.ts`, `lib/storage.ts` | Shared helpers |
 | `prisma/schema.prisma`, `prisma/dev.db` | Database shape and the actual data file |
 | `storage/evidence/` | Photo files (kept out of git) |
