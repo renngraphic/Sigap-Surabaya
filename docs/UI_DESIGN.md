@@ -25,7 +25,7 @@ Contrast rule: CTA and active chips use navy text on orange; body copy uses whit
 
 ## Typography
 
-- Font: system UI stack (no web-font request on the submit path).
+- Font: Plus Jakarta Sans (self-hosted via `next/font/google`, one variable file, no browser request to Google).
 - Display: 32/40 mobile, 48/56 desktop, weight 800, white, letter-spacing tight.
 - Body: 16/24, white at 70% or 60% on navy.
 - Button: 16/24 semibold. Small label: 12/16 uppercase orange eyebrow.
@@ -93,7 +93,7 @@ Foto bukti *  [Kamera] [Galeri]      Kode laporan diberikan setelah kirim
 
 ## Trust and accessibility
 
-- Wordmark: the user-supplied Traffic Alert Emblem + "Sigap Surabaya" in white on navy. No government crest or official claim; footer states this is a citizen report site.
+- Wordmark: the user-supplied Traffic Alert Emblem on a white badge + "Sigap Surabaya" in white on navy. No government crest or official claim; footer states this is a citizen report site.
 - Privacy microcopy sits next to the photo controls, not in a separate page.
 - 48 px minimum tap targets; 3 px orange focus ring; inline errors near the field.
 - Loading label: "Mengirim…"; success navigates straight to the receipt.

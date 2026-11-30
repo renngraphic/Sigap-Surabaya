@@ -7,7 +7,7 @@
   --color-orange: #f97316;
   --color-orange-50: #fff7ed;
   --color-neutral: #f6f8fa;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-brand), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 html {
@@ -18,4 +18,9 @@ body {
   background: #f6f8fa;
   color: #0a1f44;
   font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
 }

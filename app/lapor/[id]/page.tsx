@@ -26,15 +26,20 @@ export default async function LaporanPage({
   return (
     <div className="flex-1 bg-navy text-white">
       <main className="mx-auto flex w-full max-w-[480px] flex-col px-4 py-10">
-      <p className="text-xs font-bold uppercase tracking-widest text-orange">Sigap Surabaya</p>
+      <div className="flex items-center gap-2">
+        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white p-0.5">
+          <Image src="/emblem.png" alt="Lambang Sigap Surabaya" width={32} height={32} className="h-full w-full" />
+        </span>
+        <p className="text-xs font-bold uppercase tracking-widest text-orange">Sigap Surabaya</p>
+      </div>
       {!report ? (
         <h1 className="mt-4 text-3xl font-extrabold text-white">Laporan tidak ditemukan.</h1>
       ) : (
         <>
-          <h1 className="mt-4 text-3xl font-extrabold text-white">Laporan diterima.</h1>
+          <h1 className="mt-4 text-balance text-3xl font-extrabold text-white">Laporan diterima.</h1>
           <p className="mt-2 text-sm text-white/70">Simpan kode ini untuk cek status.</p>
 
-          <div className="mt-6 rounded-2xl border border-orange/40 bg-navy-700 p-6">
+          <div className="mt-6 rounded-2xl border border-orange/40 bg-navy-700 p-6 shadow-lg shadow-orange/10">
             <p className="text-sm font-semibold text-white/70">Kode laporan</p>
             <div className="mt-1 flex items-center justify-between gap-4">
               <p className="text-2xl font-extrabold tracking-wide text-orange">{report.trackingCode}</p>

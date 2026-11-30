@@ -48,7 +48,9 @@ export default function Home() {
     <main className="flex-1 bg-navy text-white">
       <header className="border-b border-white/10 bg-navy">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
-          <Image src="/emblem.png" alt="Lambang Sigap Surabaya" width={44} height={44} priority className="h-11 w-11" />
+          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white p-1 shadow-lg shadow-orange/20">
+            <Image src="/emblem.png" alt="Lambang Sigap Surabaya" width={44} height={44} priority className="h-full w-full" />
+          </span>
           <div>
             <p className="text-base font-extrabold tracking-tight text-white">Sigap Surabaya</p>
             <p className="text-xs text-white/60">Lapor pelanggaran lalu lintas</p>
@@ -65,10 +67,14 @@ export default function Home() {
           sizes="100vw"
           className="-z-10 object-cover object-center"
         />
-        <div className="absolute inset-0 -z-10 bg-navy/85" />
-        <div className="mx-auto flex min-h-[520px] max-w-6xl flex-col justify-center px-4 py-16 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-widest text-orange">Laporan warga untuk Surabaya</p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-white lg:text-6xl">
+        <div className="absolute inset-0 -z-10 bg-gradient-to-br from-navy via-navy/95 to-navy-700/85" />
+        <div aria-hidden="true" className="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-orange/25 blur-3xl" />
+        <div className="relative z-10 mx-auto flex min-h-[520px] max-w-6xl flex-col justify-center px-4 py-16 lg:px-8">
+          <p className="text-xs font-bold uppercase tracking-widest text-orange">
+            <span className="mr-2 inline-block h-px w-6 align-middle bg-orange" />
+            Laporan warga untuk Surabaya
+          </p>
+          <h1 className="mt-4 max-w-3xl text-balance text-4xl font-extrabold leading-tight tracking-tight text-white lg:text-6xl">
             Lihat pelanggaran? Lapor dalam satu menit.
           </h1>
           <p className="mt-4 max-w-xl text-base leading-7 text-white/80 lg:text-lg">
@@ -76,7 +82,7 @@ export default function Home() {
           </p>
           <Link
             href="/lapor"
-            className="mt-8 inline-flex min-h-14 w-fit items-center gap-3 rounded-xl bg-orange px-8 py-4 text-base font-bold text-navy transition-opacity hover:opacity-90"
+            className="mt-8 inline-flex min-h-14 w-fit items-center gap-3 rounded-xl bg-orange px-8 py-4 text-base font-bold text-navy shadow-lg shadow-orange/30 transition hover:-translate-y-0.5 hover:shadow-orange/50 motion-reduce:transform-none"
           >
             Mulai lapor
             <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="h-5 w-5">
@@ -89,12 +95,13 @@ export default function Home() {
 
       <section aria-labelledby="cara-lapor" className="border-b border-white/10 bg-navy">
         <div className="mx-auto max-w-6xl px-4 py-14 lg:px-8">
-          <h2 id="cara-lapor" className="text-2xl font-extrabold tracking-tight text-white lg:text-3xl">
+          <span aria-hidden="true" className="mb-3 block h-1 w-10 rounded-full bg-orange" />
+          <h2 id="cara-lapor" className="text-balance text-2xl font-extrabold tracking-tight text-white lg:text-3xl">
             Cara lapor dalam 4 langkah
           </h2>
           <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((step, index) => (
-              <li key={step.title} className="rounded-2xl border border-white/10 bg-navy-700 p-6">
+              <li key={step.title} className="rounded-2xl border border-white/10 bg-navy-700 p-6 transition-colors hover:border-orange/60">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-orange text-sm font-extrabold text-navy">
                   {index + 1}
                 </span>
@@ -110,13 +117,13 @@ export default function Home() {
       <section aria-labelledby="jenis-pelanggaran" className="border-b border-white/10 bg-navy-700/40">
         <div className="mx-auto max-w-6xl px-4 py-14 lg:px-8">
           <p className="text-xs font-bold uppercase tracking-widest text-orange">Pilih yang paling sesuai</p>
-          <h2 id="jenis-pelanggaran" className="mt-2 text-2xl font-extrabold tracking-tight text-white lg:text-3xl">
+          <h2 id="jenis-pelanggaran" className="mt-2 text-balance text-2xl font-extrabold tracking-tight text-white lg:text-3xl">
             Jenis pelanggaran yang bisa dilaporkan
           </h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {CATEGORIES.map((item) => (
-              <div key={item.key} className="rounded-2xl border border-white/10 bg-navy-700 p-6">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange text-navy">
+              <div key={item.key} className="rounded-2xl border border-white/10 bg-navy-700 p-6 transition-colors hover:border-orange/60">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange text-navy shadow-lg shadow-orange/20">
                   <ViolationIcon category={item.key} className="h-6 w-6" />
                 </span>
                 <h3 className="mt-4 text-lg font-bold text-white">{item.label}</h3>
@@ -131,13 +138,14 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="kenapa-lapor" className="mx-auto max-w-6xl px-4 py-14 lg:px-8">
-        <h2 id="kenapa-lapor" className="text-2xl font-extrabold tracking-tight text-white lg:text-3xl">
+        <span aria-hidden="true" className="mb-3 block h-1 w-10 rounded-full bg-orange" />
+        <h2 id="kenapa-lapor" className="text-balance text-2xl font-extrabold tracking-tight text-white lg:text-3xl">
           Kenapa lapor lewat Sigap Surabaya?
         </h2>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {TRUST.map((item, index) => (
-            <div key={item.title} className="rounded-2xl border border-white/10 bg-navy-700 p-6">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-orange-50 text-sm font-extrabold text-orange">
+            <div key={item.title} className="rounded-2xl border border-white/10 bg-navy-700 p-6 transition-colors hover:border-orange/60">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-orange/15 text-sm font-extrabold text-orange ring-1 ring-orange/40">
                 0{index + 1}
               </span>
               <h3 className="mt-4 text-lg font-bold text-white">{item.title}</h3>
@@ -148,13 +156,14 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="faq" className="mx-auto max-w-3xl px-4 pb-16 lg:px-8">
-        <h2 id="faq" className="text-2xl font-extrabold tracking-tight text-white lg:text-3xl">
+        <span aria-hidden="true" className="mb-3 block h-1 w-10 rounded-full bg-orange" />
+        <h2 id="faq" className="text-balance text-2xl font-extrabold tracking-tight text-white lg:text-3xl">
           Pertanyaan yang sering ditanya
         </h2>
         <div className="mt-6 rounded-2xl border border-white/10 bg-navy-700 px-5">
           {FAQ.map((item) => (
             <details key={item.question} className="group border-b border-white/10 last:border-0">
-              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-left font-semibold text-white [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-left font-semibold text-white transition-colors hover:text-orange [&::-webkit-details-marker]:hidden">
                 {item.question}
                 <svg
                   aria-hidden="true"
@@ -172,6 +181,9 @@ export default function Home() {
       </section>
 
       <footer className="border-t border-white/10 bg-navy px-4 py-6 text-center text-xs text-white/60">
+        <span className="mx-auto mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-white p-0.5">
+          <Image src="/emblem.png" alt="" width={32} height={32} className="h-full w-full" />
+        </span>
         Sigap Surabaya — laporan warga, bukan situs resmi pemerintah.
       </footer>
     </main>

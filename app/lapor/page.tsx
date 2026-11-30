@@ -174,8 +174,13 @@ export default function LaporPage() {
           <Link href="/" className="inline-block min-h-11 py-2 text-sm font-semibold text-white/70 hover:text-orange">
             ← Beranda
           </Link>
-          <p className="text-xs font-bold uppercase tracking-widest text-orange">Sigap Surabaya</p>
-          <h1 className="mt-2 text-4xl font-extrabold leading-tight tracking-tight text-white lg:text-5xl">
+          <div className="flex items-center gap-2">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white p-0.5">
+              <Image src="/emblem.png" alt="Lambang Sigap Surabaya" width={32} height={32} className="h-full w-full" />
+            </span>
+            <p className="text-xs font-bold uppercase tracking-widest text-orange">Sigap Surabaya</p>
+          </div>
+          <h1 className="mt-2 text-balance text-4xl font-extrabold leading-tight tracking-tight text-white lg:text-5xl">
             Lapor Pelanggaran Lalu Lintas
           </h1>
           <p className="mt-2 text-base text-white/70">Selesai dalam ± 1 menit, tanpa daftar akun.</p>
@@ -189,10 +194,10 @@ export default function LaporPage() {
                 key={item.key}
                 type="button"
                 onClick={() => setCategory(item.key)}
-                className={`flex min-h-12 items-center gap-2 rounded-xl border-2 px-3 py-3 text-left text-sm font-semibold transition-colors ${
+                className={`flex min-h-12 items-center gap-2 rounded-xl border-2 px-3 py-3 text-left text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-orange ${
                   category === item.key
-                    ? "border-orange bg-orange text-navy"
-                    : "border-white/20 bg-navy-700 text-white hover:border-orange"
+                    ? "border-orange bg-orange text-navy shadow-lg shadow-orange/20"
+                    : "border-white/20 bg-navy-700 text-white hover:border-orange/70"
                 }`}
               >
                 <ViolationIcon category={item.key} className="h-5 w-5 shrink-0" />
@@ -215,7 +220,7 @@ export default function LaporPage() {
         <div>
           <p className="mb-3 text-sm font-semibold text-white">Foto bukti *</p>
           <div className="grid grid-cols-2 gap-3">
-            <label className="flex min-h-14 cursor-pointer items-center justify-center rounded-xl border-2 border-dashed border-white/30 bg-navy-700 px-3 py-3 text-center text-sm font-semibold text-white hover:border-orange">
+            <label className="flex min-h-14 cursor-pointer items-center justify-center rounded-xl border-2 border-dashed border-white/30 bg-navy-700 px-3 py-3 text-center text-sm font-semibold text-white transition-colors hover:border-orange/70 focus-within:border-orange focus-within:ring-2 focus-within:ring-orange">
               Ambil foto
               <input
                 type="file"
@@ -225,7 +230,7 @@ export default function LaporPage() {
                 className="sr-only"
               />
             </label>
-            <label className="flex min-h-14 cursor-pointer items-center justify-center rounded-xl border-2 border-dashed border-white/30 bg-navy-700 px-3 py-3 text-center text-sm font-semibold text-white hover:border-orange">
+            <label className="flex min-h-14 cursor-pointer items-center justify-center rounded-xl border-2 border-dashed border-white/30 bg-navy-700 px-3 py-3 text-center text-sm font-semibold text-white transition-colors hover:border-orange/70 focus-within:border-orange focus-within:ring-2 focus-within:ring-orange">
               Pilih dari galeri
               <input
                 type="file"
@@ -292,7 +297,7 @@ export default function LaporPage() {
           <button
             type="submit"
             disabled={!canSubmit}
-            className="min-h-14 w-full rounded-xl bg-orange px-6 py-4 text-base font-bold text-navy transition-opacity disabled:cursor-not-allowed disabled:opacity-40"
+            className="min-h-14 w-full rounded-xl bg-orange px-6 py-4 text-base font-bold text-navy shadow-lg shadow-orange/30 transition hover:-translate-y-0.5 hover:shadow-orange/50 motion-reduce:transform-none disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
           >
             {submitting ? "Mengirim…" : "Kirim laporan"}
           </button>
@@ -302,7 +307,7 @@ export default function LaporPage() {
         </div>
       </form>
 
-      <aside className="mt-10 hidden w-full max-w-[360px] flex-col gap-4 self-start rounded-2xl border border-white/10 bg-navy-700 p-6 lg:flex">
+      <aside className="mt-10 hidden w-full max-w-[360px] flex-col gap-4 self-start rounded-2xl border border-white/10 border-t-4 border-t-orange bg-navy-700 p-6 lg:flex">
         <h2 className="text-xl font-bold text-white">Laporan Anda aman</h2>
         <ul className="list-disc space-y-2 pl-5 text-sm text-white/80">
           <li>Tanpa daftar akun.</li>
