@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL") // Neon pooled, for app traffic
+  directUrl = env("DATABASE_URL_UNPOOLED") // Neon direct, for schema changes
+}
+
+model Report {
+  id            String   @id @default(cuid())
+  trackingCode  String   @unique // SS-YYYYMMDD-XXXXXX
+  category      String
+  categoryOther String?
+  plate         String?
+  notes         String?
+  lat           Float
+  lng           Float
+  photoKey      String // object key; local file name when R2 is unset
+  status        String   @default("BARU") // plain text checked in code
+  duplicateOfId String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}

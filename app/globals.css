@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme inline {
+  --color-navy: #0a1f44;
+  --color-navy-700: #123567;
+  --color-orange: #f97316;
+  --color-orange-50: #fff7ed;
+  --color-neutral: #f6f8fa;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html {
+  background: #f6f8fa;
+}
+
+body {
+  background: #f6f8fa;
+  color: #0a1f44;
+  font-family: var(--font-sans);
+}
