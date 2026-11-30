@@ -11,9 +11,36 @@ const STEPS = [
 ];
 
 const TRUST = [
-  { title: "Tanpa daftar akun", text: "Ambil foto, tentukan titik, dan kirim. Selesai dalam sekitar satu menit." },
-  { title: "Foto terlindungi", text: "Bukti tidak dipajang di halaman publik dan hanya bisa diakses lewat kode laporan." },
-  { title: "Status bisa dicek", text: "Setiap laporan mendapat kode unik untuk melihat statusnya kapan saja." },
+  {
+    title: "Tanpa daftar akun",
+    text: "Ambil foto, tentukan titik, dan kirim. Selesai dalam sekitar satu menit.",
+    icon: (
+      <>
+        <path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" />
+        <path d="m9 12 2 2 4-4" />
+      </>
+    ),
+  },
+  {
+    title: "Foto terlindungi",
+    text: "Bukti tidak dipajang di halaman publik dan hanya bisa diakses lewat kode laporan.",
+    icon: (
+      <>
+        <rect x="5" y="10" width="14" height="10" rx="2" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+      </>
+    ),
+  },
+  {
+    title: "Status bisa dicek",
+    text: "Setiap laporan mendapat kode unik untuk melihat statusnya kapan saja.",
+    icon: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M8 12.5 11 15l5-6" />
+      </>
+    ),
+  },
 ];
 
 const FAQ = [
@@ -45,144 +72,171 @@ const FAQ = [
 
 export default function Home() {
   return (
-    <main className="flex-1 bg-white pb-16 text-navy">
-      <header className="border-b border-navy/10 bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-4">
-          <p className="text-lg font-extrabold tracking-tight text-navy">Sigap Surabaya</p>
-          <p className="text-xs text-navy/60">Lapor pelanggaran lalu lintas</p>
+    <main className="flex-1 bg-white pb-20 text-navy">
+      <header className="border-b border-line bg-white">
+        <div className="mx-auto flex max-w-6xl items-center gap-3 px-5 py-4 lg:px-8">
+          <Image
+            src="/emblem.png"
+            alt="Lambang Sigap Surabaya"
+            width={40}
+            height={40}
+            priority
+            className="h-10 w-10 object-contain"
+          />
+          <div>
+            <p className="text-[17px] font-extrabold tracking-[-0.02em]">Sigap Surabaya</p>
+            <p className="text-[13px] text-navy/70">Lapor pelanggaran lalu lintas</p>
+          </div>
         </div>
       </header>
 
-      <section className="relative isolate overflow-hidden bg-white">
-        <Image
-          src="/hero-scenery.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="-z-20 object-cover object-center"
-        />
-        <div className="absolute inset-0 -z-10 bg-white/90" />
-        <div aria-hidden="true" className="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-orange/10 blur-3xl" />
-        <div className="relative z-10 mx-auto flex min-h-[520px] max-w-6xl flex-col justify-center px-4 py-16 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-widest text-orange">
-            <span className="mr-2 inline-block h-px w-6 align-middle bg-orange" />
-            Laporan warga untuk Surabaya
-          </p>
-          <h1 className="mt-4 max-w-3xl text-balance text-4xl font-extrabold leading-tight tracking-tight text-navy lg:text-6xl">
-            Lihat pelanggaran? Lapor dalam satu menit.
-          </h1>
-          <p className="mt-4 max-w-xl text-base leading-7 text-navy/70 lg:text-lg">
-            Foto bukti, pilih jenis pelanggaran, dan geser pin di peta. Tanpa daftar akun, tanpa ribet.
-          </p>
-          <Link
-            href="/lapor"
-            className="mt-8 inline-flex min-h-14 w-fit items-center gap-3 rounded-xl bg-orange px-8 py-4 text-base font-bold text-navy shadow-lg shadow-orange/30 transition hover:-translate-y-0.5 hover:shadow-orange/50 motion-reduce:transform-none"
-          >
-            Mulai lapor
-            <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="h-5 w-5">
-              <path d="M7 4l6 6-6 6V4z" />
-            </svg>
-          </Link>
-          <p className="mt-4 text-sm text-navy/60">Gratis · Foto tetap privat · Kode laporan langsung muncul</p>
+      <section className="border-b border-line">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:px-8 lg:py-20">
+          <div>
+            <p className="mb-6 flex items-center gap-2 text-[13px] font-semibold text-blue">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-orange" />
+              Laporan warga untuk Surabaya
+            </p>
+            <h1 className="max-w-xl text-balance text-[44px] font-extrabold leading-[1.04] tracking-[-0.045em] lg:text-[72px]">
+              Lihat pelanggaran? Lapor dalam satu menit.
+            </h1>
+            <p className="mt-6 max-w-lg text-[17px] leading-[1.65] text-navy/70">
+              Foto bukti, pilih jenis pelanggaran, dan geser pin di peta. Tanpa daftar akun, tanpa ribet.
+            </p>
+            <Link
+              href="/lapor"
+              className="mt-9 inline-flex min-h-14 items-center rounded-full bg-orange px-9 text-[15px] font-bold text-navy transition-[filter] hover:brightness-95"
+            >
+              Mulai lapor
+            </Link>
+            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2 text-[13px] text-navy/70">
+              <span>Gratis</span>
+              <span>Foto tetap privat</span>
+              <span>Kode laporan langsung muncul</span>
+            </div>
+          </div>
+
+          <div className="relative pb-6 lg:pb-0">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-blue-soft lg:aspect-[5/6]">
+              <Image
+                src="/hero-scenery.jpg"
+                alt="Pemandangan kota Surabaya"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="object-cover"
+              />
+              <div aria-hidden="true" className="absolute inset-0 bg-blue/10" />
+            </div>
+            <div className="absolute -bottom-1 left-5 flex items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3 shadow-[0_18px_45px_-24px_rgba(10,31,68,0.45)]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-soft text-blue">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-5 w-5">
+                  <path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" />
+                  <circle cx="12" cy="9" r="2.5" />
+                </svg>
+              </span>
+              <div>
+                <p className="text-[13px] font-bold">Surabaya</p>
+                <p className="text-[12px] text-navy/70">Titik kejadian bisa digeser</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section aria-labelledby="cara-lapor" className="border-b border-navy/10 bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-14 lg:px-8">
-          <span aria-hidden="true" className="mb-3 block h-1 w-10 rounded-full bg-orange" />
-          <h2 id="cara-lapor" className="text-balance text-2xl font-extrabold tracking-tight text-navy lg:text-3xl">
-            Cara lapor dalam 4 langkah
+      <section aria-labelledby="cara-lapor" className="border-b border-line">
+        <div className="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-20">
+          <h2 id="cara-lapor" className="max-w-xl text-balance text-[32px] font-extrabold leading-[1.15] tracking-[-0.035em] lg:text-[44px]">
+            Cara lapor dalam empat langkah
           </h2>
-          <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((step, index) => (
-              <li key={step.title} className="rounded-2xl border border-navy/10 bg-white p-6 shadow-sm transition-colors hover:border-orange/60">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-orange text-sm font-extrabold text-navy">
-                  {index + 1}
-                </span>
-                <h3 className="mt-4 text-lg font-bold text-navy">{step.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-navy/70">{step.text}</p>
+              <li key={step.title} className="bg-white p-6">
+                <p className="text-[13px] font-bold tabular-nums text-blue">0{index + 1}</p>
+                <h3 className="mt-5 text-[17px] font-bold">{step.title}</h3>
+                <p className="mt-2 text-[14px] leading-6 text-navy/70">{step.text}</p>
               </li>
             ))}
           </ol>
-          <p className="mt-6 text-sm text-navy/60">Seluruhnya biasanya selesai dalam sekitar satu menit.</p>
         </div>
       </section>
 
-      <section aria-labelledby="jenis-pelanggaran" className="border-b border-navy/10 bg-neutral/60">
-        <div className="mx-auto max-w-6xl px-4 py-14 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-widest text-orange">Pilih yang paling sesuai</p>
-          <h2 id="jenis-pelanggaran" className="mt-2 text-balance text-2xl font-extrabold tracking-tight text-navy lg:text-3xl">
+      <section aria-labelledby="jenis-pelanggaran" className="border-b border-line">
+        <div className="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-20">
+          <h2 id="jenis-pelanggaran" className="max-w-2xl text-balance text-[32px] font-extrabold leading-[1.15] tracking-[-0.035em] lg:text-[44px]">
             Jenis pelanggaran yang bisa dilaporkan
           </h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <p className="mt-4 max-w-2xl text-[15px] leading-7 text-navy/70">
+            Pilih yang paling sesuai agar laporan mudah ditindaklanjuti.
+          </p>
+          <div className="mt-10 grid gap-x-12 sm:grid-cols-2">
             {CATEGORIES.map((item) => (
-              <div key={item.key} className="rounded-2xl border border-navy/10 bg-white p-6 shadow-sm transition-colors hover:border-orange/60">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange text-navy shadow-lg shadow-orange/20">
+              <div key={item.key} className="flex gap-4 border-b border-line py-6">
+                <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-soft text-blue">
                   <ViolationIcon category={item.key} className="h-6 w-6" />
                 </span>
-                <h3 className="mt-4 text-lg font-bold text-navy">{item.label}</h3>
-                <p className="mt-2 text-sm leading-6 text-navy/70">{item.description}</p>
+                <div>
+                  <h3 className="text-[17px] font-bold">{item.label}</h3>
+                  <p className="mt-1 text-[14px] leading-6 text-navy/70">{item.description}</p>
+                </div>
               </div>
             ))}
           </div>
-          <p className="mt-6 text-sm text-navy/60">
-            Tidak menemukan jenisnya? Pilih <span className="font-bold text-orange">Lainnya</span> dan tuliskan sendiri.
+          <p className="mt-6 text-[14px] text-navy/70">
+            Tidak menemukan jenisnya? Pilih <span className="font-semibold text-blue">Lainnya</span> dan tuliskan sendiri.
           </p>
         </div>
       </section>
 
-      <section aria-labelledby="kenapa-lapor" className="mx-auto max-w-6xl px-4 py-14 lg:px-8">
-        <span aria-hidden="true" className="mb-3 block h-1 w-10 rounded-full bg-orange" />
-        <h2 id="kenapa-lapor" className="text-balance text-2xl font-extrabold tracking-tight text-navy lg:text-3xl">
-          Kenapa lapor lewat Sigap Surabaya?
-        </h2>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {TRUST.map((item, index) => (
-            <div key={item.title} className="rounded-2xl border border-navy/10 bg-white p-6 shadow-sm transition-colors hover:border-orange/60">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-orange-50 text-sm font-extrabold text-orange">
-                0{index + 1}
-              </span>
-              <h3 className="mt-4 text-lg font-bold text-navy">{item.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-navy/70">{item.text}</p>
-            </div>
-          ))}
+      <section aria-labelledby="kenapa-lapor" className="border-b border-line">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 lg:grid-cols-[0.8fr_2fr] lg:gap-16 lg:px-8 lg:py-20">
+          <h2 id="kenapa-lapor" className="text-balance text-[32px] font-extrabold leading-[1.15] tracking-[-0.035em] lg:text-[40px]">
+            Kenapa lapor lewat Sigap Surabaya?
+          </h2>
+          <div className="grid gap-8 sm:grid-cols-3">
+            {TRUST.map((item) => (
+              <div key={item.title} className="border-t-2 border-blue pt-5">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 text-blue">
+                  {item.icon}
+                </svg>
+                <h3 className="mt-5 text-[17px] font-bold">{item.title}</h3>
+                <p className="mt-2 text-[14px] leading-6 text-navy/70">{item.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section aria-labelledby="faq" className="mx-auto max-w-3xl px-4 pb-16 lg:px-8">
-        <span aria-hidden="true" className="mb-3 block h-1 w-10 rounded-full bg-orange" />
-        <h2 id="faq" className="text-balance text-2xl font-extrabold tracking-tight text-navy lg:text-3xl">
+      <section aria-labelledby="faq" className="mx-auto max-w-3xl px-5 py-16 lg:px-8 lg:py-20">
+        <h2 id="faq" className="text-balance text-[32px] font-extrabold leading-[1.15] tracking-[-0.035em] lg:text-[40px]">
           Pertanyaan yang sering ditanya
         </h2>
-        <div className="mt-6 rounded-2xl border border-navy/10 bg-white px-5 shadow-sm">
+        <div className="mt-8 border-t border-line">
           {FAQ.map((item) => (
-            <details key={item.question} className="group border-b border-navy/10 last:border-0">
-              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-left font-semibold text-navy transition-colors hover:text-orange [&::-webkit-details-marker]:hidden">
+            <details key={item.question} className="group border-b border-line">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-5 py-4 text-left text-[15px] font-semibold text-navy [&::-webkit-details-marker]:hidden">
                 {item.question}
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                  className="h-5 w-5 shrink-0 text-orange transition-transform group-open:rotate-180"
-                >
-                  <path d="M5 7l5 5 5-5H5z" />
+                <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-4 w-4 shrink-0 text-blue transition-transform group-open:rotate-180">
+                  <path d="m5 8 5 5 5-5" />
                 </svg>
               </summary>
-              <p className="pb-5 pr-9 text-sm leading-6 text-navy/70">{item.answer}</p>
+              <p className="pb-5 pr-8 text-[14px] leading-6 text-navy/70">{item.answer}</p>
             </details>
           ))}
         </div>
       </section>
 
-      <footer className="border-t border-navy/10 bg-white px-4 py-6 text-center text-xs text-navy/60">
-        Sigap Surabaya — laporan warga, bukan situs resmi pemerintah.
+      <footer className="border-t border-line bg-white px-5 py-8">
+        <div className="mx-auto flex max-w-6xl items-center gap-3">
+          <Image src="/emblem.png" alt="" width={28} height={28} className="h-7 w-7 object-contain" />
+          <p className="text-[13px] text-navy/70">Sigap Surabaya — laporan warga, bukan situs resmi pemerintah.</p>
+        </div>
       </footer>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 flex justify-end border-t border-navy/10 bg-white/95 px-4 py-2 backdrop-blur">
+      <div className="fixed inset-x-0 bottom-0 z-40 flex justify-end border-t border-line bg-white/95 px-5 py-2 backdrop-blur">
         <Link
           href="/admin/login"
-          className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-navy/20 px-4 text-xs font-bold text-navy transition-colors hover:border-orange hover:text-orange"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-[13px] font-semibold text-blue transition-colors hover:bg-blue-soft"
         >
           <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-4 w-4">
             <rect x="4" y="9" width="12" height="8" rx="2" />

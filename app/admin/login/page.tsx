@@ -28,9 +28,9 @@ export default function AdminLoginPage() {
 
   return (
     <main className="flex flex-1 items-center justify-center px-4 py-12">
-      <div className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-sm">
-        <p className="text-xs font-bold uppercase tracking-widest text-orange">Sigap Surabaya</p>
-        <h1 className="mt-2 text-3xl font-extrabold text-navy">Masuk Admin</h1>
+      <div className="w-full max-w-sm rounded-3xl border border-line bg-white p-8 shadow-[0_24px_60px_-36px_rgba(10,31,68,0.35)]">
+        <p className="text-[13px] font-semibold text-blue">Sigap Surabaya</p>
+        <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.035em] text-navy">Masuk Admin</h1>
         <form onSubmit={submit} method="post" action="/api/admin/login" className="mt-6 flex flex-col gap-4">
           <label className="flex flex-col gap-2 text-sm font-semibold text-navy">
             Kata sandi
@@ -39,14 +39,18 @@ export default function AdminLoginPage() {
               name="password"
               required
               autoComplete="current-password"
-              className="min-h-12 rounded-xl border border-navy/20 px-4 py-3 text-base outline-none focus:border-orange focus:ring-2 focus:ring-orange/30"
+              className="min-h-12 rounded-xl border border-line bg-white px-4 py-3 text-base outline-none focus:border-blue focus:ring-2 focus:ring-blue/20"
             />
           </label>
-          {error && <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
+          {error && (
+            <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+              {error}
+            </p>
+          )}
           <button
             type="submit"
             disabled={busy}
-            className="min-h-12 rounded-xl bg-orange px-6 py-3 text-base font-bold text-navy disabled:opacity-40"
+            className="min-h-12 rounded-full bg-orange px-6 text-base font-bold text-navy transition-[filter] hover:brightness-95 disabled:opacity-40"
           >
             {busy ? "Memeriksa…" : "Masuk"}
           </button>

@@ -3,24 +3,26 @@
 
 @theme inline {
   --color-navy: #0a1f44;
-  --color-navy-700: #123567;
+  --color-blue: #0b5fff;
+  --color-blue-soft: #eef4ff;
+  --color-line: #dce5f2;
   --color-orange: #f97316;
-  --color-orange-50: #fff7ed;
-  --color-neutral: #f6f8fa;
+  --color-neutral: #f5f8fd;
   --font-sans: var(--font-brand), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 html {
-  background: #f6f8fa;
+  background: #ffffff;
 }
 
 body {
-  background: #f6f8fa;
+  background: #ffffff;
   color: #0a1f44;
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
 :focus-visible {
-  outline: 2px solid #f97316;
-  outline-offset: 2px;
+  outline: 2px solid #0b5fff;
+  outline-offset: 3px;
 }

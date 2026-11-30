@@ -21,10 +21,10 @@ export default async function AdminPage() {
   }));
 
   return (
-    <main className="mx-auto w-full max-w-[1120px] flex-1 px-4 py-10 lg:px-8">
-      <p className="text-xs font-bold uppercase tracking-widest text-orange">Sigap Surabaya</p>
-      <h1 className="mt-2 text-4xl font-extrabold text-navy">Antrian Laporan</h1>
-      <p className="mt-2 text-sm text-navy/70">
+    <main className="mx-auto w-full max-w-[1120px] flex-1 px-4 py-12 lg:px-8">
+      <p className="text-[13px] font-semibold text-blue">Sigap Surabaya</p>
+      <h1 className="mt-2 text-4xl font-extrabold tracking-[-0.035em] text-navy">Antrian Laporan</h1>
+      <p className="mt-2 text-sm leading-6 text-navy/70">
         Tinjau laporan, ubah status, dan tandai duplikat.
       </p>
       <ReportsTable rows={rows} />

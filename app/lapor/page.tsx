@@ -177,139 +177,181 @@ export default function LaporPage() {
   return (
     <div className="flex-1 bg-white text-navy">
       <main className="mx-auto flex w-full max-w-[480px] flex-col px-4 pb-4 pt-8 lg:max-w-[1120px] lg:flex-row lg:gap-12 lg:px-8">
-      <form onSubmit={submit} className="flex w-full flex-col gap-6 lg:max-w-[560px]">
-        <header>
-          <Link href="/" className="inline-block min-h-11 py-2 text-sm font-semibold text-navy/70 hover:text-orange">
-            ← Beranda
-          </Link>
-          <p className="text-xs font-bold uppercase tracking-widest text-orange">Sigap Surabaya</p>
-          <h1 className="mt-2 text-balance text-4xl font-extrabold leading-tight tracking-tight text-navy lg:text-5xl">
-            Lapor Pelanggaran Lalu Lintas
-          </h1>
-          <p className="mt-2 text-base text-navy/70">Selesai dalam ± 1 menit, tanpa daftar akun.</p>
-        </header>
+        <form onSubmit={submit} className="flex w-full flex-col gap-6 lg:max-w-[560px]">
+          <header>
+            <Link
+              href="/"
+              className="inline-flex min-h-11 items-center py-2 text-sm font-semibold text-navy/70 transition-colors hover:text-blue"
+            >
+              ← Beranda
+            </Link>
+            <p className="mt-4 text-[13px] font-semibold text-blue">Sigap Surabaya</p>
+            <h1 className="mt-2 text-balance text-[40px] font-extrabold leading-[1.05] tracking-[-0.04em] lg:text-[56px]">
+              Lapor Pelanggaran Lalu Lintas
+            </h1>
+            <p className="mt-3 text-base leading-6 text-navy/70">
+              Selesai dalam ± 1 menit, tanpa daftar akun.
+            </p>
+          </header>
 
-        <div>
-          <p className="mb-3 text-sm font-semibold text-navy">Jenis pelanggaran *</p>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {CATEGORIES.map((item) => (
-              <button
-                key={item.key}
-                type="button"
-                onClick={() => setCategory(item.key)}
-                className={`flex min-h-12 items-center gap-2 rounded-xl border-2 px-3 py-3 text-left text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-orange ${
-                  category === item.key
-                    ? "border-orange bg-orange text-navy shadow-lg shadow-orange/20"
-                    : "border-navy/20 bg-white text-navy hover:border-orange/70"
-                }`}
-              >
-                <ViolationIcon category={item.key} className="h-5 w-5 shrink-0" />
-                <span>{item.label}</span>
-              </button>
-            ))}
-          </div>
-          {category === "LAINNYA" && (
-            <input
-              aria-label="Jenis pelanggaran lainnya"
-              value={categoryOther}
-              onChange={(event) => setCategoryOther(event.target.value)}
-              maxLength={120}
-              placeholder="Tulis jenis pelanggaran"
-              className="mt-3 w-full rounded-xl border border-navy/20 bg-white px-4 py-3 text-base text-navy outline-none focus:border-orange focus:ring-2 focus:ring-orange/30"
-            />
-          )}
-        </div>
-
-        <div>
-          <p className="mb-3 text-sm font-semibold text-navy">Foto bukti *</p>
-          <label className="flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-navy/20 bg-white px-4 py-3 text-sm font-semibold text-navy transition-colors hover:border-orange/70 focus-within:border-orange focus-within:ring-2 focus-within:ring-orange">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-5 w-5 text-orange">
-              <path d="M4 7h3l2-2h6l2 2h3v11H4V7z" />
-              <circle cx="12" cy="12.5" r="3" />
-            </svg>
-            {photo ? "Ganti foto" : "Pilih foto"}
-            <input
-              type="file"
-              accept="image/*"
-              onChange={(event) => choosePhoto(event.target.files?.[0])}
-              className="sr-only"
-            />
-          </label>
-          {preview && (
-            <div className="mt-3 flex items-center gap-3">
-              <Image src={preview} alt="Pratinjau foto bukti" width={72} height={72} unoptimized className="h-18 w-18 rounded-lg object-cover" />
-              <span className="text-sm text-navy/70">{photo?.name}</span>
+          <div>
+            <p className="mb-3 text-sm font-semibold text-navy">Jenis pelanggaran *</p>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {CATEGORIES.map((item) => {
+                const selected = category === item.key;
+                return (
+                  <button
+                    key={item.key}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => setCategory(item.key)}
+                    className={`flex h-20 items-center gap-2.5 rounded-2xl border-2 px-3 py-3 text-left text-sm font-semibold leading-5 transition-colors focus-visible:ring-2 focus-visible:ring-blue/40 ${
+                      selected
+                        ? "border-blue bg-blue-soft text-navy"
+                        : "border-line bg-white text-navy hover:border-blue/50"
+                    }`}
+                  >
+                    <span className={selected ? "text-blue" : "text-navy/70"}>
+                      <ViolationIcon category={item.key} className="h-5 w-5 shrink-0" />
+                    </span>
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
             </div>
-          )}
-          <p className="mt-2 text-xs text-navy/60">Pilih kamera atau galeri di ponsel Anda. Foto hanya untuk penindakan.</p>
-        </div>
-
-        <div>
-          <p className="mb-3 text-sm font-semibold text-navy">Lokasi *</p>
-          <div ref={mapElement} className="h-64 w-full rounded-xl border border-navy/20" />
-          <p className="mt-2 text-xs text-navy/60">Geser pin atau ketuk peta jika lokasi kurang tepat.</p>
-          <p className="mt-1 text-xs text-navy/60">
-            {position.lat.toFixed(5)}, {position.lng.toFixed(5)}
-          </p>
-        </div>
-
-        <div>
-          <button
-            type="button"
-            onClick={() => setDetailsOpen((open) => !open)}
-            className="min-h-12 text-left text-sm font-semibold text-navy underline decoration-orange decoration-2 underline-offset-4"
-          >
-            {detailsOpen ? "▾ Sembunyikan detail" : "▸ Tambah detail (opsional)"}
-          </button>
-          {detailsOpen && (
-            <div className="mt-3 flex flex-col gap-3">
+            {category === "LAINNYA" && (
               <input
-                aria-label="Plat nomor"
-                value={plate}
-                onChange={(event) => setPlate(event.target.value)}
-                maxLength={20}
-                placeholder="Plat nomor"
-                className="w-full rounded-xl border border-navy/20 bg-white px-4 py-3 text-base outline-none focus:border-orange focus:ring-2 focus:ring-orange/30"
+                aria-label="Jenis pelanggaran lainnya"
+                value={categoryOther}
+                onChange={(event) => setCategoryOther(event.target.value)}
+                maxLength={120}
+                placeholder="Tulis jenis pelanggaran"
+                className="mt-3 w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-navy outline-none focus:border-blue focus:ring-2 focus:ring-blue/20"
               />
-              <textarea
-                aria-label="Catatan"
-                value={notes}
-                onChange={(event) => setNotes(event.target.value)}
-                maxLength={500}
-                rows={3}
-                placeholder="Catatan singkat"
-                className="w-full rounded-xl border border-navy/20 bg-white px-4 py-3 text-base outline-none focus:border-orange focus:ring-2 focus:ring-orange/30"
+            )}
+          </div>
+
+          <div>
+            <p className="mb-3 text-sm font-semibold text-navy">Foto bukti *</p>
+            <label className="flex min-h-16 cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-blue/30 bg-blue-soft/40 px-4 py-3 text-sm font-semibold text-navy transition-colors hover:border-blue/60 focus-within:border-blue focus-within:ring-2 focus-within:ring-blue/25">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={1.8}
+                className="h-5 w-5 text-blue"
+              >
+                <path d="M4 7h3l2-2h6l2 2h3v11H4V7z" />
+                <circle cx="12" cy="12.5" r="3" />
+              </svg>
+              {photo ? "Ganti foto" : "Pilih foto"}
+              <input
+                type="file"
+                accept="image/*"
+                onChange={(event) => choosePhoto(event.target.files?.[0])}
+                className="sr-only"
               />
-            </div>
+            </label>
+            {preview && (
+              <div className="mt-3 flex items-center gap-3">
+                <Image
+                  src={preview}
+                  alt="Pratinjau foto bukti"
+                  width={72}
+                  height={72}
+                  unoptimized
+                  className="h-18 w-18 rounded-xl object-cover"
+                />
+                <span className="text-sm text-navy/70">{photo?.name}</span>
+              </div>
+            )}
+            <p className="mt-2 text-xs leading-5 text-navy/70">
+              Pilih kamera atau galeri di ponsel Anda. Foto hanya untuk penindakan.
+            </p>
+          </div>
+
+          <div>
+            <p className="mb-3 text-sm font-semibold text-navy">Lokasi *</p>
+            <div ref={mapElement} className="h-64 w-full rounded-2xl border border-line" />
+            <p className="mt-2 text-xs leading-5 text-navy/70">
+              Geser pin atau ketuk peta jika lokasi kurang tepat.
+            </p>
+            <p className="mt-1 text-xs text-navy/70">
+              {position.lat.toFixed(5)}, {position.lng.toFixed(5)}
+            </p>
+          </div>
+
+          <div>
+            <button
+              type="button"
+              onClick={() => setDetailsOpen((open) => !open)}
+              className="min-h-12 text-left text-sm font-semibold text-blue underline decoration-blue/40 decoration-2 underline-offset-4"
+            >
+              {detailsOpen ? "▾ Sembunyikan detail" : "▸ Tambah detail (opsional)"}
+            </button>
+            {detailsOpen && (
+              <div className="mt-3 flex flex-col gap-3">
+                <input
+                  aria-label="Plat nomor"
+                  value={plate}
+                  onChange={(event) => setPlate(event.target.value)}
+                  maxLength={20}
+                  placeholder="Plat nomor"
+                  className="w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-navy outline-none focus:border-blue focus:ring-2 focus:ring-blue/20"
+                />
+                <textarea
+                  aria-label="Catatan"
+                  value={notes}
+                  onChange={(event) => setNotes(event.target.value)}
+                  maxLength={500}
+                  rows={3}
+                  placeholder="Catatan singkat"
+                  className="w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-navy outline-none focus:border-blue focus:ring-2 focus:ring-blue/20"
+                />
+              </div>
+            )}
+          </div>
+
+          <input type="text" name="website" tabIndex={-1} aria-hidden="true" autoComplete="off" className="hidden" />
+
+          {error && (
+            <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+              {error}
+            </p>
           )}
-        </div>
 
-        <input type="text" name="website" tabIndex={-1} aria-hidden="true" autoComplete="off" className="hidden" />
+          <div className="sticky bottom-0 -mx-4 border-t border-line bg-white/95 px-4 py-3 backdrop-blur lg:mx-0 lg:px-0">
+            <button
+              type="submit"
+              disabled={!canSubmit}
+              className="min-h-14 w-full rounded-full bg-orange px-6 text-base font-bold text-navy transition-[filter] hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              {submitting ? "Mengirim…" : "Kirim laporan"}
+            </button>
+            {!canSubmit && !submitting && (
+              <p className="mt-2 text-center text-xs text-navy/70">Foto, jenis, dan lokasi wajib diisi.</p>
+            )}
+          </div>
+        </form>
 
-        {error && <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
-
-        <div className="sticky bottom-0 -mx-4 border-t border-navy/10 bg-white px-4 py-3 lg:mx-0 lg:px-0">
-          <button
-            type="submit"
-            disabled={!canSubmit}
-            className="min-h-14 w-full rounded-xl bg-orange px-6 py-4 text-base font-bold text-navy shadow-lg shadow-orange/30 transition hover:-translate-y-0.5 hover:shadow-orange/50 motion-reduce:transform-none disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
-          >
-            {submitting ? "Mengirim…" : "Kirim laporan"}
-          </button>
-          {!canSubmit && !submitting && (
-            <p className="mt-2 text-center text-xs text-navy/60">Foto, jenis, dan lokasi wajib diisi.</p>
-          )}
-        </div>
-      </form>
-
-      <aside className="mt-10 hidden w-full max-w-[360px] flex-col gap-4 self-start rounded-2xl border border-navy/10 border-t-4 border-t-orange bg-neutral p-6 lg:flex">
-        <h2 className="text-xl font-bold text-navy">Laporan Anda aman</h2>
-        <ul className="list-disc space-y-2 pl-5 text-sm text-navy/70">
-          <li>Tanpa daftar akun.</li>
-          <li>Foto terlindungi.</li>
-          <li>Status bisa dicek dengan kode laporan.</li>
-        </ul>
-      </aside>
+        <aside className="mt-10 hidden w-full max-w-[360px] self-start rounded-3xl border border-line border-t-4 border-t-blue bg-neutral p-6 lg:sticky lg:top-10 lg:flex lg:flex-col">
+          <h2 className="text-xl font-bold text-navy">Laporan Anda aman</h2>
+          <ul className="mt-4 space-y-3 text-sm leading-6 text-navy/70">
+            <li className="flex gap-3">
+              <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue" />
+              Tanpa daftar akun.
+            </li>
+            <li className="flex gap-3">
+              <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue" />
+              Foto terlindungi.
+            </li>
+            <li className="flex gap-3">
+              <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue" />
+              Status bisa dicek dengan kode laporan.
+            </li>
+          </ul>
+        </aside>
       </main>
     </div>
   );

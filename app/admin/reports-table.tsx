@@ -46,15 +46,23 @@ export default function ReportsTable({ rows }: { rows: AdminRow[] }) {
   }
 
   if (rows.length === 0) {
-    return <p className="mt-6 rounded-xl bg-white p-6 text-sm text-navy/70">Belum ada laporan.</p>;
+    return (
+      <p className="mt-6 rounded-xl border border-line bg-white p-6 text-sm text-navy/70">
+        Belum ada laporan.
+      </p>
+    );
   }
 
   return (
     <>
-      {error && <p className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
-      <div className="mt-6 overflow-x-auto rounded-xl bg-white">
+      {error && (
+        <p role="alert" className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+          {error}
+        </p>
+      )}
+      <div className="mt-6 overflow-x-auto rounded-2xl border border-line bg-white">
         <table className="w-full min-w-[900px] text-left text-sm">
-          <thead className="border-b border-navy/10 text-xs uppercase text-navy/60">
+          <thead className="border-b border-line text-xs font-semibold text-navy/70">
             <tr>
               <th className="p-3">Waktu</th>
               <th className="p-3">Jenis</th>
@@ -66,7 +74,7 @@ export default function ReportsTable({ rows }: { rows: AdminRow[] }) {
           </thead>
           <tbody>
             {rows.map((row) => (
-              <tr key={row.id} className="border-b border-navy/5 last:border-0">
+              <tr key={row.id} className="border-b border-line/70 last:border-0">
                 <td className="p-3 text-navy/70">
                   {new Date(row.createdAt).toLocaleString("id-ID", { timeZone: "Asia/Jakarta" })}
                 </td>
@@ -81,7 +89,7 @@ export default function ReportsTable({ rows }: { rows: AdminRow[] }) {
                     width={64}
                     height={48}
                     unoptimized
-                    className="h-12 w-16 rounded-md border border-navy/10 object-cover"
+                    className="h-12 w-16 rounded-md border border-line object-cover"
                   />
                 </td>
                 <td className="p-3 font-semibold text-navy">{row.status}</td>
@@ -117,10 +125,10 @@ function RowActions({
             type="button"
             disabled={busy}
             onClick={() => onPatch(row.id, { status })}
-            className={`rounded-md border px-2 py-1 text-xs font-semibold disabled:opacity-40 ${
+            className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-40 ${
               row.status === status
-                ? "border-orange bg-orange text-navy"
-                : "border-navy/20 text-navy hover:border-orange"
+                ? "border-blue bg-blue-soft text-navy"
+                : "border-line text-navy hover:border-blue hover:text-blue"
             }`}
           >
             {status}
@@ -133,19 +141,19 @@ function RowActions({
           value={duplicateCode}
           onChange={(event) => setDuplicateCode(event.target.value)}
           placeholder="Kode laporan asli"
-          className="w-40 rounded-md border border-navy/20 px-2 py-1 text-xs outline-none focus:border-orange"
+          className="w-40 rounded-lg border border-line px-2 py-1.5 text-xs outline-none focus:border-blue focus:ring-2 focus:ring-blue/20"
         />
         <button
           type="button"
           disabled={busy}
           onClick={() => onPatch(row.id, { duplicateOfId: duplicateCode.trim() || null })}
-          className="rounded-md border border-navy/20 px-2 py-1 text-xs font-semibold text-navy hover:border-orange disabled:opacity-40"
+          className="rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-navy transition-colors hover:border-blue hover:text-blue disabled:opacity-40"
         >
           Duplikat
         </button>
       </div>
       {row.duplicateOfId && (
-        <span className="text-xs text-orange">Duplikat dari {row.duplicateOfId}</span>
+        <span className="text-xs font-semibold text-blue">Duplikat dari {row.duplicateOfId}</span>
       )}
     </div>
   );
