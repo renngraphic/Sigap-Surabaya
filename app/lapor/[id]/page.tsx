@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { CATEGORIES, STATUSES } from "@/lib/validation";
 import CopyButton from "./copy-button";
@@ -26,7 +27,13 @@ export default async function LaporanPage({
   return (
     <div className="flex-1 bg-white text-navy">
       <main className="mx-auto flex w-full max-w-[480px] flex-col px-4 py-12">
-        <p className="text-[13px] font-semibold text-blue">Sigap Surabaya</p>
+        <Link
+          href="/"
+          className="inline-flex min-h-11 items-center py-2 text-sm font-semibold text-navy/70 transition-colors hover:text-blue"
+        >
+          ← Beranda
+        </Link>
+        <p className="mt-4 text-[13px] font-semibold text-blue">Sigap Surabaya</p>
         {!report ? (
           <h1 className="mt-4 text-balance text-3xl font-extrabold tracking-[-0.035em] text-navy">
             Laporan tidak ditemukan.

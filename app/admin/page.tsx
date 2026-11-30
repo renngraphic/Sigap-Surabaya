@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { CATEGORIES } from "@/lib/validation";
@@ -22,7 +23,13 @@ export default async function AdminPage() {
 
   return (
     <main className="mx-auto w-full max-w-[1120px] flex-1 px-4 py-12 lg:px-8">
-      <p className="text-[13px] font-semibold text-blue">Sigap Surabaya</p>
+      <Link
+        href="/"
+        className="inline-flex min-h-11 items-center py-2 text-sm font-semibold text-navy/70 transition-colors hover:text-blue"
+      >
+        ← Beranda
+      </Link>
+      <p className="mt-4 text-[13px] font-semibold text-blue">Sigap Surabaya</p>
       <h1 className="mt-2 text-4xl font-extrabold tracking-[-0.035em] text-navy">Antrian Laporan</h1>
       <p className="mt-2 text-sm leading-6 text-navy/70">
         Tinjau laporan, ubah status, dan tandai duplikat.

@@ -62,6 +62,7 @@ Surabaya scenery with small floating pin note
 7 violation rows with blue icon wells
 3 trust columns with blue top rules
 6 FAQ <details>
+tracking search: kode laporan → /lapor/[id]
 footer: laporan warga, bukan situs resmi pemerintah
 fixed bottom bar: Admin link in the right corner
 ```
@@ -82,12 +83,14 @@ Foto bukti *         [Pilih foto]
 
 **3. `/lapor/[id]` — receipt and status**
 
+- `← Beranda` link returns to the landing page.
 - Neutral card with navy tracking code and a 44 px **Salin** button.
 - Status timeline: `Baru → Terverifikasi → Diteruskan → Selesai`, or `Ditolak` as a side exit. Active steps use blue-soft.
 - Evidence thumbnail, category, location text, server timestamp.
 
 **4. `/admin` — review queue**
 
+- `← Beranda` link returns to the landing page.
 - Login: one password field in a quiet white card.
 - Table: waktu, kategori, lokasi, foto, status, aksi. Active status pills use blue; other controls use blue hover.
 
@@ -100,6 +103,7 @@ Foto bukti *         [Pilih foto]
 | `LocationPin` | Leaflet, auto GPS, draggable orange pin, Surabaya fallback center |
 | `DetailDisclosure` | Collapsed by default; only plate and notes inside |
 | `PrimaryButton` | Orange pill, navy label, disabled until required fields exist |
+| `TrackingSearch` | Server Action on the landing page; normalises code to uppercase and redirects to `/lapor/[id]` |
 | `FocusRing` | 2 px blue outline, 3 px offset |
 
 ## Trust and accessibility

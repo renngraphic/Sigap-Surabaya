@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { ViolationIcon } from "@/components/violation-icon";
 import { CATEGORIES } from "@/lib/validation";
 
@@ -69,6 +70,17 @@ const FAQ = [
     answer: "Ini layanan laporan warga. Kami tidak mewakili atau berafiliasi dengan Pemerintah Kota Surabaya.",
   },
 ];
+
+async function trackReport(formData: FormData) {
+  "use server";
+  const code = String(formData.get("code") ?? "")
+    .trim()
+    .toUpperCase()
+    .replace(/[^A-Z0-9-]/g, "")
+    .slice(0, 32);
+  if (!code) redirect("/");
+  redirect(`/lapor/${code}`);
+}
 
 export default function Home() {
   return (
@@ -223,6 +235,43 @@ export default function Home() {
               <p className="pb-5 pr-8 text-[14px] leading-6 text-navy/70">{item.answer}</p>
             </details>
           ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="cek-status" className="border-t border-line">
+        <div className="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-20">
+          <h2
+            id="cek-status"
+            className="text-balance text-[32px] font-extrabold leading-[1.15] tracking-[-0.035em] lg:text-[40px]"
+          >
+            Cek status laporan
+          </h2>
+          <p className="mt-4 max-w-2xl text-[15px] leading-7 text-navy/70">
+            Masukkan kode laporan yang muncul setelah kirim untuk melihat statusnya.
+          </p>
+          <form action={trackReport} className="mt-8 flex max-w-xl flex-col gap-3 sm:flex-row">
+            <label htmlFor="tracking-code" className="sr-only">
+              Kode laporan
+            </label>
+            <input
+              id="tracking-code"
+              name="code"
+              type="text"
+              required
+              maxLength={32}
+              autoComplete="off"
+              autoCapitalize="characters"
+              spellCheck={false}
+              placeholder="SS-20261130-XXXXXX"
+              className="min-h-14 flex-1 rounded-full border border-line bg-white px-5 text-base text-navy outline-none focus:border-blue focus:ring-2 focus:ring-blue/20"
+            />
+            <button
+              type="submit"
+              className="min-h-14 rounded-full bg-orange px-7 text-sm font-bold text-navy transition-[filter] hover:brightness-95 sm:text-base"
+            >
+              Lacak laporan
+            </button>
+          </form>
         </div>
       </section>
 
