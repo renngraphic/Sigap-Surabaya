@@ -49,6 +49,7 @@ Build Command: `npm run build`. Run `npm run db:push` once against the direct UR
 
 ## Known limits
 
+- The browser resizes evidence photos to 1600 px JPEG before upload; Vercel rejects request bodies above 4.5 MB.
 - The per-IP cap is in memory; serverless instances do not share it.
 - Object Storage is single-region with no CDN; reads come from `ap-southeast-1`.
 - The tracking code is the only photo credential — treat receipt links as private.

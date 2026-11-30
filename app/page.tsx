@@ -11,6 +11,25 @@ import {
 } from "@/lib/validation";
 
 const DEFAULT_CENTER: [number, number] = [-7.2575, 112.7521];
+const MAX_UPLOAD_BYTES = 4 * 1024 * 1024; // Vercel rejects bodies above 4.5 MB
+const MAX_EDGE = 1600;
+
+async function shrinkPhoto(file: File): Promise<File> {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, MAX_EDGE / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("Canvas tidak tersedia.");
+  context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  const blob = await new Promise<Blob | null>((resolve) =>
+    canvas.toBlob(resolve, "image/jpeg", 0.8),
+  );
+  if (!blob) throw new Error("Gagal mengecilkan foto.");
+  return new File([blob], "bukti.jpg", { type: "image/jpeg" });
+}
 
 export default function Home() {
   const [category, setCategory] = useState("");
@@ -89,14 +108,23 @@ export default function Home() {
     return () => URL.revokeObjectURL(url);
   }, [photo]);
 
-  function choosePhoto(file: File | undefined) {
+  async function choosePhoto(file: File | undefined) {
     if (!file) return;
     if (!ALLOWED_MIME.has(file.type) || file.size > MAX_PHOTO_BYTES) {
       setError("Foto harus JPG, PNG, atau WEBP dan maksimal 10 MB.");
       return;
     }
-    setPhoto(file);
-    setError("");
+    try {
+      const shrunk = await shrinkPhoto(file);
+      if (shrunk.size > MAX_UPLOAD_BYTES) {
+        setError("Foto terlalu besar. Pilih foto lain.");
+        return;
+      }
+      setPhoto(shrunk);
+      setError("");
+    } catch {
+      setError("Foto tidak dapat dibaca. Pilih JPG, PNG, atau WEBP lain.");
+    }
   }
 
   const otherMissing = category === "LAINNYA" && !categoryOther.trim();
