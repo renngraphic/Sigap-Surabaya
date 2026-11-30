@@ -1,5 +1,6 @@
 import { isAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { removePhoto } from "@/lib/storage";
 import { STATUSES } from "@/lib/validation";
 
 export async function PATCH(
@@ -50,5 +51,27 @@ export async function PATCH(
   }
 
   await prisma.report.update({ where: { trackingCode: id }, data });
+  return Response.json({ ok: true });
+}
+
+export async function DELETE(
+  _request: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  if (!(await isAdmin())) {
+    return Response.json({ error: "Tidak memiliki akses." }, { status: 401 });
+  }
+
+  const { id } = await params;
+  const existing = await prisma.report.findUnique({ where: { trackingCode: id } });
+  if (!existing) {
+    return Response.json({ error: "Laporan tidak ditemukan." }, { status: 404 });
+  }
+
+  await prisma.$transaction([
+    prisma.report.updateMany({ where: { duplicateOfId: id }, data: { duplicateOfId: null } }),
+    prisma.report.delete({ where: { trackingCode: id } }),
+  ]);
+  await removePhoto(existing.photoKey);
   return Response.json({ ok: true });
 }

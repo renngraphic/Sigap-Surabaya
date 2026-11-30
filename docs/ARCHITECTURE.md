@@ -84,7 +84,7 @@ model Report {
 | `app/admin/login/page.tsx`, `app/admin/page.tsx` | Admin login and queue |
 | `app/api/reports/route.ts` | Accept a new report |
 | `app/api/reports/[id]/photo/route.ts` | Serve a photo only to a valid code |
-| `app/api/admin/login/route.ts`, `app/api/admin/reports/[id]/route.ts` | Admin actions |
+| `app/api/admin/login/route.ts`, `app/api/admin/reports/[id]/route.ts` | Admin login, status/duplicate updates, and hard delete |
 | `components/violation-icon.tsx` | Inline SVG icons for the seven categories |
 | `lib/db.ts`, `lib/auth.ts`, `lib/tracking.ts`, `lib/validation.ts`, `lib/storage.ts` | Shared helpers |
 | `prisma/schema.prisma`, `prisma/dev.db` | Database shape and the actual data file |

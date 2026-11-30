@@ -93,6 +93,7 @@ Foto bukti *         [Pilih foto]
 - `← Beranda` link returns to the landing page.
 - Login: one password field in a quiet white card.
 - Table: waktu, kategori, lokasi, foto, status, aksi. Active status pills use blue; other controls use blue hover.
+- Each row has a red **Hapus** button with a browser confirm; it permanently removes the report and its photo.
 
 ## Components
 

@@ -23,18 +23,14 @@ export default function ReportsTable({ rows }: { rows: AdminRow[] }) {
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
 
-  async function patch(id: string, payload: Patch) {
+  async function mutate(id: string, init: RequestInit, fallback: string) {
     setBusy(id);
     setError("");
     try {
-      const response = await fetch(`/api/admin/reports/${id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
+      const response = await fetch(`/api/admin/reports/${id}`, init);
       if (!response.ok) {
         const result = (await response.json()) as { error?: string };
-        setError(result.error ?? "Gagal memperbarui laporan.");
+        setError(result.error ?? fallback);
       } else {
         router.refresh();
       }
@@ -43,6 +39,25 @@ export default function ReportsTable({ rows }: { rows: AdminRow[] }) {
     } finally {
       setBusy("");
     }
+  }
+
+  async function patch(id: string, payload: Patch) {
+    await mutate(
+      id,
+      {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      },
+      "Gagal memperbarui laporan.",
+    );
+  }
+
+  async function remove(id: string) {
+    if (!window.confirm(`Hapus laporan ${id}? Foto bukti ikut terhapus dan tidak bisa dikembalikan.`)) {
+      return;
+    }
+    await mutate(id, { method: "DELETE" }, "Gagal menghapus laporan.");
   }
 
   if (rows.length === 0) {
@@ -94,7 +109,7 @@ export default function ReportsTable({ rows }: { rows: AdminRow[] }) {
                 </td>
                 <td className="p-3 font-semibold text-navy">{row.status}</td>
                 <td className="p-3">
-                  <RowActions row={row} busy={busy === row.id} onPatch={patch} />
+                  <RowActions row={row} busy={busy === row.id} onPatch={patch} onRemove={remove} />
                 </td>
               </tr>
             ))}
@@ -109,10 +124,12 @@ function RowActions({
   row,
   busy,
   onPatch,
+  onRemove,
 }: {
   row: AdminRow;
   busy: boolean;
   onPatch: (id: string, payload: Patch) => void;
+  onRemove: (id: string) => void;
 }) {
   const [duplicateCode, setDuplicateCode] = useState(row.duplicateOfId ?? "");
 
@@ -150,6 +167,14 @@ function RowActions({
           className="rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-navy transition-colors hover:border-blue hover:text-blue disabled:opacity-40"
         >
           Duplikat
+        </button>
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => onRemove(row.id)}
+          className="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-700 transition-colors hover:border-red-400 hover:bg-red-50 disabled:opacity-40"
+        >
+          Hapus
         </button>
       </div>
       {row.duplicateOfId && (

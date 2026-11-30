@@ -28,3 +28,4 @@ These are the rules the implementation must enforce.
 13. **R13 — Speed budget**: any new field must justify why it is required; the 60-second target wins over extra data.
 14. **R14 — Scope**: no public accounts, no notifications, no OCR, no plate blurring, no cloud storage in v1.
 15. **R15 — Prototype boundary**: SQLite plus disk storage only; public deployment requires Postgres and a private bucket per `ARCHITECTURE.md`.
+16. **R16 — Deletion**: admin-only hard delete removes the report row, clears duplicate links to it, and deletes its stored photo after confirmation. This cannot be undone.

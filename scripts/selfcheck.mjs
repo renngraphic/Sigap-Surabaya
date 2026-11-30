@@ -84,6 +84,21 @@ try {
   const queue = await fetch(`${base}/admin`, { headers: { cookie } });
   check("admin queue reachable", (await queue.text()).includes("Antrian Laporan"));
 
+  const forbiddenDelete = await fetch(`${base}/api/admin/reports/${trackingCode}`, {
+    method: "DELETE",
+  });
+  check("delete requires admin", forbiddenDelete.status === 401);
+
+  const deleted = await fetch(`${base}/api/admin/reports/${trackingCode}`, {
+    method: "DELETE",
+    headers: { cookie },
+  });
+  check("admin delete returns 200", deleted.status === 200);
+  const afterDelete = await prisma.report.findUnique({ where: { trackingCode } });
+  check("deleted row is gone", afterDelete === null);
+  const deletedPhoto = await fetch(`${base}/api/reports/${trackingCode}/photo`);
+  check("deleted photo returns 404", deletedPhoto.status === 404);
+
   console.log("SELF-CHECK PASSED");
 } finally {
   if (trackingCode) {
