@@ -62,7 +62,15 @@ export default function LaporPage() {
         attribution: "&copy; OpenStreetMap contributors",
       }).addTo(map);
 
-      const marker = L.marker(DEFAULT_CENTER, { draggable: true }).addTo(map);
+      const marker = L.marker(DEFAULT_CENTER, {
+        draggable: true,
+        icon: L.divIcon({
+          className: "",
+          html: '<svg viewBox="0 0 24 32" width="28" height="36" aria-hidden="true"><path d="M12 1C6.5 1 2 5.5 2 11c0 7 10 20 10 20s10-13 10-20C22 5.5 17.5 1 12 1z" fill="#F97316" stroke="#0A1F44" stroke-width="2"/><circle cx="12" cy="11" r="4" fill="#0A1F44"/></svg>',
+          iconSize: [28, 36],
+          iconAnchor: [14, 36],
+        }),
+      }).addTo(map);
       const updatePin = (lat: number, lng: number) => {
         setPosition({ lat, lng });
         marker.setLatLng([lat, lng]);
