@@ -167,27 +167,22 @@ export default function LaporPage() {
   }
 
   return (
-    <div className="flex-1 bg-navy text-white">
+    <div className="flex-1 bg-white text-navy">
       <main className="mx-auto flex w-full max-w-[480px] flex-col px-4 pb-4 pt-8 lg:max-w-[1120px] lg:flex-row lg:gap-12 lg:px-8">
       <form onSubmit={submit} className="flex w-full flex-col gap-6 lg:max-w-[560px]">
         <header>
-          <Link href="/" className="inline-block min-h-11 py-2 text-sm font-semibold text-white/70 hover:text-orange">
+          <Link href="/" className="inline-block min-h-11 py-2 text-sm font-semibold text-navy/70 hover:text-orange">
             ← Beranda
           </Link>
-          <div className="flex items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white p-0.5">
-              <Image src="/emblem.png" alt="Lambang Sigap Surabaya" width={32} height={32} className="h-full w-full" />
-            </span>
-            <p className="text-xs font-bold uppercase tracking-widest text-orange">Sigap Surabaya</p>
-          </div>
-          <h1 className="mt-2 text-balance text-4xl font-extrabold leading-tight tracking-tight text-white lg:text-5xl">
+          <p className="text-xs font-bold uppercase tracking-widest text-orange">Sigap Surabaya</p>
+          <h1 className="mt-2 text-balance text-4xl font-extrabold leading-tight tracking-tight text-navy lg:text-5xl">
             Lapor Pelanggaran Lalu Lintas
           </h1>
-          <p className="mt-2 text-base text-white/70">Selesai dalam ± 1 menit, tanpa daftar akun.</p>
+          <p className="mt-2 text-base text-navy/70">Selesai dalam ± 1 menit, tanpa daftar akun.</p>
         </header>
 
         <div>
-          <p className="mb-3 text-sm font-semibold text-white">Jenis pelanggaran *</p>
+          <p className="mb-3 text-sm font-semibold text-navy">Jenis pelanggaran *</p>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {CATEGORIES.map((item) => (
               <button
@@ -197,7 +192,7 @@ export default function LaporPage() {
                 className={`flex min-h-12 items-center gap-2 rounded-xl border-2 px-3 py-3 text-left text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-orange ${
                   category === item.key
                     ? "border-orange bg-orange text-navy shadow-lg shadow-orange/20"
-                    : "border-white/20 bg-navy-700 text-white hover:border-orange/70"
+                    : "border-navy/20 bg-white text-navy hover:border-orange/70"
                 }`}
               >
                 <ViolationIcon category={item.key} className="h-5 w-5 shrink-0" />
@@ -218,42 +213,34 @@ export default function LaporPage() {
         </div>
 
         <div>
-          <p className="mb-3 text-sm font-semibold text-white">Foto bukti *</p>
-          <div className="grid grid-cols-2 gap-3">
-            <label className="flex min-h-14 cursor-pointer items-center justify-center rounded-xl border-2 border-dashed border-white/30 bg-navy-700 px-3 py-3 text-center text-sm font-semibold text-white transition-colors hover:border-orange/70 focus-within:border-orange focus-within:ring-2 focus-within:ring-orange">
-              Ambil foto
-              <input
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                capture="environment"
-                onChange={(event) => choosePhoto(event.target.files?.[0])}
-                className="sr-only"
-              />
-            </label>
-            <label className="flex min-h-14 cursor-pointer items-center justify-center rounded-xl border-2 border-dashed border-white/30 bg-navy-700 px-3 py-3 text-center text-sm font-semibold text-white transition-colors hover:border-orange/70 focus-within:border-orange focus-within:ring-2 focus-within:ring-orange">
-              Pilih dari galeri
-              <input
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                onChange={(event) => choosePhoto(event.target.files?.[0])}
-                className="sr-only"
-              />
-            </label>
-          </div>
+          <p className="mb-3 text-sm font-semibold text-navy">Foto bukti *</p>
+          <label className="flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-navy/20 bg-white px-4 py-3 text-sm font-semibold text-navy transition-colors hover:border-orange/70 focus-within:border-orange focus-within:ring-2 focus-within:ring-orange">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-5 w-5 text-orange">
+              <path d="M4 7h3l2-2h6l2 2h3v11H4V7z" />
+              <circle cx="12" cy="12.5" r="3" />
+            </svg>
+            {photo ? "Ganti foto" : "Pilih foto"}
+            <input
+              type="file"
+              accept="image/*"
+              onChange={(event) => choosePhoto(event.target.files?.[0])}
+              className="sr-only"
+            />
+          </label>
           {preview && (
             <div className="mt-3 flex items-center gap-3">
               <Image src={preview} alt="Pratinjau foto bukti" width={72} height={72} unoptimized className="h-18 w-18 rounded-lg object-cover" />
-              <span className="text-sm text-white/70">{photo?.name}</span>
+              <span className="text-sm text-navy/70">{photo?.name}</span>
             </div>
           )}
-          <p className="mt-2 text-xs text-white/60">Boleh ambil baru atau pakai foto dari galeri. Foto hanya untuk penindakan.</p>
+          <p className="mt-2 text-xs text-navy/60">Pilih kamera atau galeri di ponsel Anda. Foto hanya untuk penindakan.</p>
         </div>
 
         <div>
-          <p className="mb-3 text-sm font-semibold text-white">Lokasi *</p>
-          <div ref={mapElement} className="h-64 w-full rounded-xl border border-white/20" />
-          <p className="mt-2 text-xs text-white/60">Geser pin atau ketuk peta jika lokasi kurang tepat.</p>
-          <p className="mt-1 text-xs text-white/60">
+          <p className="mb-3 text-sm font-semibold text-navy">Lokasi *</p>
+          <div ref={mapElement} className="h-64 w-full rounded-xl border border-navy/20" />
+          <p className="mt-2 text-xs text-navy/60">Geser pin atau ketuk peta jika lokasi kurang tepat.</p>
+          <p className="mt-1 text-xs text-navy/60">
             {position.lat.toFixed(5)}, {position.lng.toFixed(5)}
           </p>
         </div>
@@ -262,7 +249,7 @@ export default function LaporPage() {
           <button
             type="button"
             onClick={() => setDetailsOpen((open) => !open)}
-            className="min-h-12 text-left text-sm font-semibold text-white underline decoration-orange decoration-2 underline-offset-4"
+            className="min-h-12 text-left text-sm font-semibold text-navy underline decoration-orange decoration-2 underline-offset-4"
           >
             {detailsOpen ? "▾ Sembunyikan detail" : "▸ Tambah detail (opsional)"}
           </button>
@@ -293,7 +280,7 @@ export default function LaporPage() {
 
         {error && <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
 
-        <div className="sticky bottom-0 -mx-4 bg-navy px-4 py-3 lg:mx-0 lg:px-0">
+        <div className="sticky bottom-0 -mx-4 border-t border-navy/10 bg-white px-4 py-3 lg:mx-0 lg:px-0">
           <button
             type="submit"
             disabled={!canSubmit}
@@ -302,14 +289,14 @@ export default function LaporPage() {
             {submitting ? "Mengirim…" : "Kirim laporan"}
           </button>
           {!canSubmit && !submitting && (
-            <p className="mt-2 text-center text-xs text-white/60">Foto, jenis, dan lokasi wajib diisi.</p>
+            <p className="mt-2 text-center text-xs text-navy/60">Foto, jenis, dan lokasi wajib diisi.</p>
           )}
         </div>
       </form>
 
-      <aside className="mt-10 hidden w-full max-w-[360px] flex-col gap-4 self-start rounded-2xl border border-white/10 border-t-4 border-t-orange bg-navy-700 p-6 lg:flex">
-        <h2 className="text-xl font-bold text-white">Laporan Anda aman</h2>
-        <ul className="list-disc space-y-2 pl-5 text-sm text-white/80">
+      <aside className="mt-10 hidden w-full max-w-[360px] flex-col gap-4 self-start rounded-2xl border border-navy/10 border-t-4 border-t-orange bg-neutral p-6 lg:flex">
+        <h2 className="text-xl font-bold text-navy">Laporan Anda aman</h2>
+        <ul className="list-disc space-y-2 pl-5 text-sm text-navy/70">
           <li>Tanpa daftar akun.</li>
           <li>Foto terlindungi.</li>
           <li>Status bisa dicek dengan kode laporan.</li>

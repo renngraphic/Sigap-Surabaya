@@ -33,9 +33,9 @@ Let anyone submit an actionable report in **under 60 seconds** on a phone, with 
 
 | ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-1 | 7 large category chips: Parkir liar, Lampu merah, Helm, Ngebut, Bonceng >1, Sabuk, Lainnya | P0 |
+| FR-1 | 7 large category chips: Lampu merah, Parkir liar, Putar balik ilegal, Lawan arah, Tidak pakai helm, Balap liar, Lainnya | P0 |
 | FR-2 | `Lainnya` reveals a short free-text field | P0 |
-| FR-3 | Camera input (`capture="environment"`) with preview and retake | P0 |
+| FR-3 | One photo button (`accept="image/*"`, no `capture`) so mobile offers camera or gallery; preview and retake | P0 |
 | FR-4 | Pin auto-placed from device GPS; draggable/tappable on Leaflet map; Surabaya fallback center if GPS denied | P0 |
 | FR-5 | Server records submission time (never client time) | P0 |
 | FR-6 | Plate and notes are optional and hidden behind "Tambah detail" | P1 |

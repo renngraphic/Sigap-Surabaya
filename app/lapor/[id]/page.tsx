@@ -24,23 +24,18 @@ export default async function LaporanPage({
   const rejected = report?.status === "DITOLAK";
 
   return (
-    <div className="flex-1 bg-navy text-white">
+    <div className="flex-1 bg-white text-navy">
       <main className="mx-auto flex w-full max-w-[480px] flex-col px-4 py-10">
-      <div className="flex items-center gap-2">
-        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white p-0.5">
-          <Image src="/emblem.png" alt="Lambang Sigap Surabaya" width={32} height={32} className="h-full w-full" />
-        </span>
-        <p className="text-xs font-bold uppercase tracking-widest text-orange">Sigap Surabaya</p>
-      </div>
+      <p className="text-xs font-bold uppercase tracking-widest text-orange">Sigap Surabaya</p>
       {!report ? (
-        <h1 className="mt-4 text-3xl font-extrabold text-white">Laporan tidak ditemukan.</h1>
+        <h1 className="mt-4 text-3xl font-extrabold text-navy">Laporan tidak ditemukan.</h1>
       ) : (
         <>
-          <h1 className="mt-4 text-balance text-3xl font-extrabold text-white">Laporan diterima.</h1>
-          <p className="mt-2 text-sm text-white/70">Simpan kode ini untuk cek status.</p>
+          <h1 className="mt-4 text-balance text-3xl font-extrabold text-navy">Laporan diterima.</h1>
+          <p className="mt-2 text-sm text-navy/70">Simpan kode ini untuk cek status.</p>
 
-          <div className="mt-6 rounded-2xl border border-orange/40 bg-navy-700 p-6 shadow-lg shadow-orange/10">
-            <p className="text-sm font-semibold text-white/70">Kode laporan</p>
+          <div className="mt-6 rounded-2xl border border-orange/30 bg-white p-6 shadow-sm">
+            <p className="text-sm font-semibold text-navy/70">Kode laporan</p>
             <div className="mt-1 flex items-center justify-between gap-4">
               <p className="text-2xl font-extrabold tracking-wide text-orange">{report.trackingCode}</p>
               <CopyButton code={report.trackingCode} />
@@ -48,19 +43,19 @@ export default async function LaporanPage({
           </div>
 
           <div className="mt-6">
-            <p className="mb-2 text-sm font-semibold text-white">Foto bukti</p>
+            <p className="mb-2 text-sm font-semibold text-navy">Foto bukti</p>
             <Image
               src={`/api/reports/${report.trackingCode}/photo`}
               alt="Foto bukti pelanggaran"
               width={480}
               height={320}
               unoptimized
-              className="w-full rounded-xl border border-white/10 object-cover"
+              className="w-full rounded-xl border border-navy/10 object-cover"
             />
           </div>
 
           <div className="mt-6">
-            <p className="mb-2 text-sm font-semibold text-white">Status laporan</p>
+            <p className="mb-2 text-sm font-semibold text-navy">Status laporan</p>
             <ol className="space-y-2">
               {STATUSES.map((status, index) => {
                 const reached = !rejected && index <= currentIndex;
@@ -71,12 +66,12 @@ export default async function LaporanPage({
                   <li
                     key={status}
                     className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm ${
-                      rejectedStep ? "bg-red-950 text-red-200" : active ? "bg-navy-700 text-white" : "text-white/60"
+                      rejectedStep ? "bg-red-50 text-red-700" : active ? "bg-orange-50 text-navy" : "text-navy/60"
                     }`}
                   >
                     <span
                       className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                        reached || rejectedStep ? "bg-orange text-navy" : "bg-white/10 text-white"
+                        reached || rejectedStep ? "bg-orange text-navy" : "bg-neutral text-navy"
                       }`}
                     >
                       {reached || rejectedStep ? "✓" : index + 1}
@@ -91,39 +86,39 @@ export default async function LaporanPage({
 
           <dl className="mt-6 space-y-3 text-sm">
             <div className="flex justify-between gap-4">
-              <dt className="text-white/60">Jenis</dt>
-              <dd className="text-right font-semibold text-white">
+              <dt className="text-navy/60">Jenis</dt>
+              <dd className="text-right font-semibold text-navy">
                 {CATEGORIES.find((item) => item.key === report.category)?.label ?? report.category}
               </dd>
             </div>
             {report.categoryOther && (
               <div className="flex justify-between gap-4">
-                <dt className="text-white/60">Keterangan</dt>
-                <dd className="text-right font-semibold text-white">{report.categoryOther}</dd>
+                <dt className="text-navy/60">Keterangan</dt>
+                <dd className="text-right font-semibold text-navy">{report.categoryOther}</dd>
               </div>
             )}
             <div className="flex justify-between gap-4">
-              <dt className="text-white/60">Waktu</dt>
-              <dd className="text-right font-semibold text-white">
+              <dt className="text-navy/60">Waktu</dt>
+              <dd className="text-right font-semibold text-navy">
                 {report.createdAt.toLocaleString("id-ID", { timeZone: "Asia/Jakarta" })}
               </dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt className="text-white/60">Lokasi</dt>
-              <dd className="text-right font-semibold text-white">
+              <dt className="text-navy/60">Lokasi</dt>
+              <dd className="text-right font-semibold text-navy">
                 {report.lat.toFixed(5)}, {report.lng.toFixed(5)}
               </dd>
             </div>
             {report.plate && (
               <div className="flex justify-between gap-4">
-                <dt className="text-white/60">Plat</dt>
-                <dd className="text-right font-semibold text-white">{report.plate}</dd>
+                <dt className="text-navy/60">Plat</dt>
+                <dd className="text-right font-semibold text-navy">{report.plate}</dd>
               </div>
             )}
             {report.notes && (
               <div className="flex justify-between gap-4">
-                <dt className="text-white/60">Catatan</dt>
-                <dd className="text-right font-semibold text-white">{report.notes}</dd>
+                <dt className="text-navy/60">Catatan</dt>
+                <dd className="text-right font-semibold text-navy">{report.notes}</dd>
               </div>
             )}
           </dl>

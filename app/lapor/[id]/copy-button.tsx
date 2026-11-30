@@ -19,7 +19,7 @@ export default function CopyButton({ code }: { code: string }) {
     <button
       type="button"
       onClick={copy}
-      className="min-h-10 rounded-lg border-2 border-white/20 px-3 py-2 text-sm font-bold text-white hover:border-orange"
+      className="min-h-10 rounded-lg border-2 border-navy/20 px-3 py-2 text-sm font-bold text-navy hover:border-orange"
     >
       {copied ? "Tersalin" : "Salin"}
     </button>
