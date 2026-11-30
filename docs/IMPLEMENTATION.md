@@ -1,6 +1,8 @@
-# Implementation — Sigap Surabaya (local prototype)
+# Implementation — Sigap Surabaya
 
 Plain-language steps with exact files. Follow `PRD.md`, `RULES.md`, `UI_DESIGN.md`, and `GLOSSARY.md`.
+
+Current setup: Neon Postgres, private Neon Object Storage, and Vercel. See `DEPLOY.md`; the steps below are the original local-prototype record.
 
 ## Before you start
 
@@ -67,12 +69,12 @@ node scripts/selfcheck.mjs
 
 ## Done means
 
-- [ ] Report saves with photo, category, server time, and in-city pin
-- [ ] Unknown tracking code returns 404
-- [ ] Photo only comes from the ID-checked route
-- [ ] Admin login required for every admin page and action
-- [ ] `npm run build` and the self-check pass
+- [x] Report saves with photo, category, server time, and in-city pin
+- [x] Unknown tracking code returns 404
+- [x] Photo only comes from the ID-checked route
+- [x] Admin login required for every admin page and action
+- [x] `npm run build` and the self-check pass
 
 ## Deferred on purpose
 
-Public deployment, Postgres, cloud storage, notifications, OCR, accounts, public map. See `ARCHITECTURE.md` for the upgrade path.
+Notifications, OCR, accounts, public map. See `ARCHITECTURE.md` and `DEPLOY.md` for the deployed Neon/Vercel setup.
